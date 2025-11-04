@@ -1,0 +1,161 @@
+---
+import {Image} from "astro:assets";
+import FormattedDate from "@components/FormattedDate.astro";
+import {slugify} from "../utils/slug";
+
+const {post} = Astro.props;
+
+type PostType = {
+    id: string;
+    slug: string;
+    body: string;
+    collection: string;
+    data: {
+        title: string;
+        description: string;
+        metaTitle: string;
+        metaDescription: string;
+        keywords: string[] | null;
+        tags: string[];
+        heroImage: string;
+        pubDate: Date;
+        updatedDate: Date | null;
+
+        categories: string[];
+        author: string | null;
+        source: string | null;
+        sourceUrl: string | null;
+    };
+};
+---
+<article class="hero" style={`background-image:url(${post.data.heroImage})`}>
+    <a href={`/blog/${post.slug}/`} class="block" >
+        <div class="px-6 py-16 bg-gradient-to-r from-white from-20% w-1/2">
+            <h2>
+                {post.data.title}
+            </h2>
+            <p>
+                {post.data.description}
+            </p>
+            <div class="text-xs pt-4 flex items-center gap-x-2 justify-between">
+                <div class="text-neutral-500 dark:text-neutral-400">
+                    <FormattedDate date={post.data.pubDate}/>
+                </div>
+
+
+            </div>
+        </div>
+    </a>
+</article>
+
+
+
+
+<!--<article class="hero">
+    <div class="z-10 px-6 py-16 bg-gradient-to-r from-neutral-900 w-1/2">
+        <h2>
+            <a href={`/blog/${post.slug}/`}>{post.data.title}</a>
+        </h2>
+        <p>
+            {post.data.description}
+        </p>
+        <div class="text-xs pt-4 flex items-center gap-x-2 justify-between">
+            <div class="text-neutral-500 dark:text-neutral-400">
+                <FormattedDate date={post.data.pubDate}/>
+            </div>
+
+            <div>
+                {post.data.categories.slice(0, 2).map((item) => (
+                        <a href={`/categories/${slugify(item)}`} class="category-tag">{item}</a>
+                ))}
+            </div>
+        </div>
+    </div>
+
+    <a href={`/blog/${post.slug}/`}>
+        <figure class="z-0 absolute inset-0 w-full h-fit">
+            <Image
+                    class="rounded-lg w-full"
+                    src={post.data.heroImage}
+                    alt={post.data.title}
+                    inferSize={true}
+                    decoding="async"
+                    loading="lazy"
+            />
+        </figure>
+    </a>
+</article>-->
+
+
+
+
+
+<!--<div class="grid gap-4">
+    <a href={`/blog/${post.slug}/`} class="w-full h-full group">
+        <figure>
+            <Image
+                    class="w-full object-cover rounded-lg h-[400px]"
+                    src={post.data.heroImage}
+                    alt={post.data.title}
+                    inferSize={true}
+                    decoding="async"
+                    loading="lazy"
+            />
+        </figure>
+        <div class="tile-headline">
+            <h2>{post.data.title}</h2>
+            <div class="tile-body-animated">
+                <p>{post.data.description}</p>
+                <div class="flex items-center justify-start pt-1">
+                                    <span class="text-xs text-stone-500">
+                                        <FormattedDate date={post.data.pubDate} />
+                                    </span>
+                </div>
+            </div>
+        </div>
+    </a>
+</div>-->
+
+<!--<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+    {
+    post?.map((post: PostType, index) => (
+
+                <div class:list={[
+                        'tile',
+                        { 'row-span-2 col-span-1 md:col-span-2' : index === 0 },
+                        { 'tile-sm' : index !== 0 },
+                    ]}
+                >
+                    <a href={`/blog/${post.slug}/`} class="w-full h-full group">
+                        <figure>
+                            <Image
+                                    class:list={[
+                                        'w-full object-cover rounded-lg',
+                                        { 'h-[400px]' : index === 0 },
+                                        { 'h-full' : index !== 0 }
+                                    ]}
+                                    src={post.data.heroImage}
+                                    alt={post.data.title}
+                                    inferSize={true}
+                                    decoding="async"
+                                    loading="lazy"
+                            />
+                        </figure>
+                        <div class="tile-headline">
+                            <h2>{post.data.title}</h2>
+                            <div class="tile-body-animated">
+                                <p>{post.data.description}</p>
+                                <div class="flex items-center justify-start pt-1">
+                                    <span class="text-xs text-stone-500">
+                                        <FormattedDate date={post.data.pubDate} />
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+    ))
+    }
+</div>-->
+
