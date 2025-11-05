@@ -1,24 +1,44 @@
-import { defineCollection, z } from 'astro:content';
+import {defineCollection, z} from 'astro:content';
+import {getSiteConfig} from '../utils/config';
 
-const blog = defineCollection({
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    metaTitle: z.string().optional(),
-    metaDescription: z.string().optional(),
-    keywords: z.array(z.string()).optional(),
-    tags: z.array(z.string()).default(['others']),
-    heroImage: z.string().optional(),
+const siteConfig = getSiteConfig();
 
-    pubDate: z.coerce.date(),
-    updatedDate: z.coerce.date().optional(),
+const blogCollection = defineCollection({
+    type: 'content',
+    schema: z.object({
+        title: z.string(),
+        description: z.string(),
+        pubDate: z.coerce.date(),
+        updatedDate: z.coerce.date().optional(),
+        heroImage: z.string().optional(),
+        tags: z.array(z.string()).default([]),
+        categories: z.array(z.string()).default([]),
+        subject: z.string().optional(),
+        draft: z.boolean().default(false),
+        featured: z.boolean().default(false),
+        author: z.string().default(siteConfig.author),
+        source: z.string().optional(),
+        sourceUrl: z.string().optional(),
 
-    author: z.string().optional(),
-    source: z.string().optional(),
-    sourceUrl: z.string().optional(),
-
-    categories: z.array(z.string()).default(['others']),
-  }),
+    })
 });
 
-export const collections = { blog };
+const projectsCollection = defineCollection({
+    type: 'content',
+    schema: z.object({
+        title: z.string(),
+        description: z.string(),
+        pubDate: z.date(),
+        updatedDate: z.date().optional(),
+        heroImage: z.string().optional(),
+        repoUrl: z.string().optional(),
+        demoUrl: z.string().optional(),
+        tags: z.array(z.string()).default([]),
+        featured: z.boolean().default(false)
+    })
+});
+
+export const collections = {
+    blog: blogCollection,
+    projects: projectsCollection
+};

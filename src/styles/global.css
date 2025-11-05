@@ -1,175 +1,142 @@
-@import url('https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-    html {
-        @apply antialiased scroll-smooth font-body
-    }
+  /* Apply transition to HTML element for smoother theme switching */
+  html {
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  
+  /* Apply dark mode styles at the highest level to reduce FOUC */
+  html.dark {
+    background-color: theme('colors.slate.900');
+    color: theme('colors.slate.50');
+  }
+  
+  html.light {
+    background-color: theme('colors.white');
+    color: theme('colors.slate.900');
+  }
 
-    body {
-        @apply bg-neutral-100 dark:bg-black text-neutral-800 dark:text-neutral-200;
-    }
+  :root {
+    --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+  }
 
-    header {
-        @apply bg-white dark:bg-neutral-950 fixed w-full md:static z-50
-        border-b border-neutral-200 dark:border-black;
-    }
+  body {
+    @apply font-sans antialiased text-slate-900 dark:text-slate-50 bg-white dark:bg-slate-900;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
 
-    main {
-        @apply border-y border-t-white dark:border-t-neutral-900 border-b-neutral-300 dark:border-b-neutral-900;
-    }
-
-    .wrapper {
-        @apply mx-auto max-w-screen-lg px-4 py-4 sm:px-6 sm:py-12 lg:px-8;
-    }
-
-    #nav-menu {
-        @apply hidden fixed inset-x-0 text-center bg-white dark:bg-neutral-950 top-16 sm:top-32 bottom-0 z-30;
-    }
-
-    #nav-menu li a {
-        @apply block py-2 text-neutral-600 md:text-neutral-500 hover:text-black dark:text-white dark:md:text-white/80  dark:hover:text-white hover:text-4xl transition-all duration-500;
-    }
-
-    .nav-link {
-        @apply block px-2 py-2 text-sm border-b-2 border-b-transparent text-neutral-600 hover:text-black transition duration-500 hover:border-accent dark:text-neutral-400 dark:hover:text-white;
-    }
-
-    .card {
-        @apply flex w-full flex-col items-start bg-white dark:bg-neutral-950 rounded-lg
-        border border-neutral-200 dark:border-black
-        outline outline-white  dark:outline-neutral-900 outline-1
-        hover:scale-110 transition-all duration-300 ease-in-out
-        hover:shadow-lg;
-    }
-
-    .card-header {
-        @apply rounded-t-lg block overflow-hidden;
-    }
-
-    .card-body {
-        @apply p-4 text-sm;
-    }
-
-    .card-body h2 {
-        @apply text-lg font-semibold leading-6;
-    }
-
-    .card-body p {
-        @apply mt-4 line-clamp-3 leading-5
-    }
-
-    .hero {
-        @apply block w-full rounded-lg overflow-hidden text-neutral-800 dark:text-neutral-300 mb-8 bg-cover bg-center bg-no-repeat
-        hover:scale-110 transition-all duration-300 ease-in-out
-        hover:shadow-lg;
-    }
-
-    .hero h2 {
-        @apply text-3xl font-semibold text-neutral-900 dark:text-neutral-100 text-balance mb-12;
-    }
-
-    .tag {
-        @apply font-medium px-3 py-0.5 rounded-full bg-neutral-500 dark:bg-neutral-700 text-white text-nowrap;
-    }
-
-    .category-tag {
-        @apply text-xs font-medium px-2 py-0.5 ml-1 rounded-full tracking-wide
-        bg-accent text-white
-        hover:bg-black dark:hover:bg-neutral-700
-        transition duration-300 ease-in-out;
-    }
-
-    footer {
-        @apply tracking-wider text-neutral-500 text-xs border-t
-        bg-neutral-200 dark:bg-neutral-950
-        border-t-neutral-100 dark:border-t-black
-    }
-
-
-    h1 {
-        @apply text-2xl md:text-3xl font-bold mb-8
-    }
-
-    a.link {
-        @apply text-black dark:text-white hover:underline hover:text-accent dark:hover:text-accent transition duration-300 ease-in-out;
-    }
-
-    .button {
-        @apply inline-block rounded-lg font-medium px-6 py-3
-        text-accent hover:text-white hover:bg-accent
-        dark:text-white
-        border-2 border-accent dark:hover:border-accent
-        focus:outline-none focus:ring ring-accent/50 active:bg-accent
-        transition duration-200
-    }
-
-    .button-pag {
-        @apply inline-flex h-8 w-8 items-center justify-center rounded rtl:rotate-180 transition duration-300 ease-in-out
-        border-2
-        border-neutral-400 text-neutral-500
-        dark:border-neutral-800 dark:text-neutral-600
-        hover:border-accent hover:text-black
-        dark:hover:border-accent dark:hover:text-white;
-    }
-
-
-    .prose code {
-        @apply text-base;
-    }
-
-    kbd {
-        @apply bg-white text-neutral-700;
-    }
-
-    mark {
-        @apply bg-yellow-300;
-    }
-
-
-    /** Nav menu **/
-    input#nav-toggle:checked ~ label#show-button {
-        @apply hidden;
-    }
-
-    input#nav-toggle:checked ~ label#hide-button {
-        @apply flex md:hidden;
-    }
-
-    input#nav-toggle:checked ~ #nav-menu {
-        @apply block md:flex;
-    }
-
-    /** Theme toggle */
-    .sun {
-        @apply stroke-yellow-500 transition-all duration-300;
-    }
-
-    .dark .sun {
-        @apply stroke-neutral-400;
-    }
-
-    #themeToggle:hover .sun {
-        @apply stroke-black;
-    }
-
-    .dark #themeToggle:hover .sun {
-        @apply stroke-yellow-500;
-    }
-
-}
-
-.video-wrapper {
-    aspect-ratio: 16 / 9;
-}
-
-.video-wrapper iframe {
+  /* Giscus styles */
+  .giscus {
     width: 100%;
-    height: 100%;
+    margin-top: 1rem;
+  }
+
+  .giscus-frame {
+    width: 100%;
+    border: none;
+  }
+
+  /* Navigation styles */
+  .nav-link {
+    @apply flex items-center gap-2 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors;
+  }
+
+  .nav-link.active {
+    @apply bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400;
+  }
+
+  /* Card styles */
+  .card {
+    @apply bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow;
+  }
+
+  /* Typography */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold text-slate-900 dark:text-white;
+  }
+
+  h1 { @apply text-4xl mb-6; }
+  h2 { @apply text-3xl mb-4; }
+  h3 { @apply text-2xl mb-3; }
+  h4 { @apply text-xl mb-2; }
+
+  p { @apply mb-4 leading-relaxed; }
+
+  /* Links */
+  a {
+    @apply text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors;
+  }
+
+  /* Tags */
+  .tag {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium transition-colors;
+  }
+
+  .btn-primary {
+    @apply bg-indigo-600 hover:bg-indigo-700 text-white;
+  }
+
+  .btn-secondary {
+    @apply bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white;
+  }
+
+  /* Form elements */
+  input, select, textarea {
+    @apply block w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors;
+  }
+
+  /* Prose content */
+  .prose {
+    @apply max-w-none text-slate-700 dark:text-slate-300;
+  }
+
+  .prose h1, .prose h2, .prose h3, .prose h4 {
+    @apply text-slate-900 dark:text-white scroll-mt-20;
+  }
+
+  .prose a {
+    @apply text-indigo-600 dark:text-indigo-400 no-underline hover:underline;
+  }
+
+  .prose code {
+    @apply px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300;
+  }
+
+  .prose pre {
+    @apply bg-slate-900 dark:bg-slate-950 text-slate-200 dark:text-slate-100 p-4 rounded-lg overflow-x-auto;
+  }
+
+  .prose pre code {
+    @apply bg-transparent text-inherit p-0;
+  }
+
+  .prose blockquote {
+    @apply border-l-4 border-indigo-300 dark:border-indigo-700 pl-4 py-1 italic;
+  }
+
+  .prose img {
+    @apply rounded-lg mx-auto my-6;
+  }
+
+  /* Layout utilities */
+  .container-narrow {
+    @apply max-w-2xl mx-auto px-4;
+  }
+
+  .container-wide {
+    @apply max-w-7xl mx-auto px-4;
+  }
 }
-
-
-

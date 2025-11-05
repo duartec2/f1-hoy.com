@@ -1,0 +1,56 @@
+{
+  "site": {
+    "title": "F1 Hoy",
+    "description": "Personal portfolio website combining blog functionality with product showcase capabilities",
+    "url": "https://f1-hoy.com",
+    "author": "",
+    "location": "Mexico City, Mexico",
+    "email": "",
+    "logo": "/logo.svg",
+    "homeTitle": "Gerrad's Digital Garden",
+    "homeSubtitle": "Welcome to my digital space. Discover my projects, read my thoughts on technology, and explore my professional journey.",
+    "blogSubtitle": "Insights, experiences, and knowledge sharing on technology, development, and innovation.",
+    "projectSubtitle": "A curated showcase of my personal projects, open source contributions, and product development journey.",
+    "brandTitle": "F1 Hoy"
+  },
+  "giscus": {
+    "enabled": true,
+    "repo": "copyboy/whoami_blog_comment",
+    "repoId": "R_kgDOOl9Jtw",
+    "category": "General",
+    "categoryId": "DIC_kwDOOl9Jt84Cp3pA",
+    "mapping": "pathname",
+    "strict": "0",
+    "theme": "preferred_color_scheme",
+    "reactionsEnabled": true,
+    "emitMetadata": false,
+    "inputPosition": "top",
+    "lang": "en",
+    "loading": "lazy"
+  },
+  "seo": {
+    "openGraph": {
+      "twitterCreator": "@yourusername",
+      "defaultImageWidth": 1200,
+      "defaultImageHeight": 630
+    },
+    "analytics": {
+      "googleAnalyticsId": "",
+      "baiduAnalyticsId": ""
+    }
+  },
+  "social": {
+    "facebook": "https://www.facebook.com/f1hoy",
+    "twitter": "https://x.com/f1_hoy",
+    "tiktok": "",
+    "youtube": "",
+    "instagram": ""
+  },
+  "features": {
+    "darkMode": true,
+    "tableOfContents": true,
+    "readingTime": true,
+    "search": true,
+    "comments": true
+  }
+} 
