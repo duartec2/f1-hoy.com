@@ -6,14 +6,20 @@ export default {
         extend: {
             colors: {
                 /* Accent colors */
-                purple: '#b126d5',
-                yellow: '#efda01',
-                green: '#3ed23c',
-
-                /* Secondary Colors */
-                blue: '#1fb6ff',
-                orange: '#ff8a00',
-                red: '#ff1200',
+                accent: {
+                    purple: {
+                        DEFAULT: '#b126d5',
+                        dark: '#8c1fab',
+                    },
+                    yellow: '#efda01',
+                    green: '#3ed23c',
+                },
+                secondary: {
+                    /* Secondary Colors */
+                    blue: '#1fb6ff',
+                    orange: '#ff8a00',
+                    red: '#ff1200',
+                },
 
                 /* Neutral Colors */
                 dark: '#120f15',
@@ -21,8 +27,10 @@ export default {
 
                 gray: {
                     DEFAULT: '#b9b8c1',
-                    dark: '#5f5e6b',
+                    lighter: '#E2E8F0',
                     light: '#efeef0',
+                    dark: '#5f5e6b',
+                    darker: '#28242a',
                 }
             },
             typography: {

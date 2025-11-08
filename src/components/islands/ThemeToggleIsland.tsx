@@ -54,7 +54,7 @@ export default function ThemeToggleIsland({ className = '', iconSize = 24 }: The
     return (
       <button
         type="button"
-        className={`p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors ${className}`}
+        className={`p-2 rounded-full hover:bg-light dark:hover:bg-gray-darker transition-colors ${className}`}
         aria-label="Toggle theme"
         disabled
       >
@@ -68,7 +68,7 @@ export default function ThemeToggleIsland({ className = '', iconSize = 24 }: The
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="w-5 h-5 text-slate-400"
+          className="w-5 h-5 text-gray"
         >
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>
@@ -80,7 +80,7 @@ export default function ThemeToggleIsland({ className = '', iconSize = 24 }: The
     <button
       type="button"
       onClick={toggleTheme}
-      className={`p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-600 ${className}`}
+      className={`p-2 group rounded-full hover:bg-light dark:hover:bg-black transition border border-transparent hover:border-gray-light dark:hover:border-black ${className}`}
       aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
       title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
     >
@@ -96,7 +96,7 @@ export default function ThemeToggleIsland({ className = '', iconSize = 24 }: The
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="w-5 h-5 text-yellow-400 hover:text-yellow-300 transition-colors"
+          className="w-5 h-5 text-light group-hover:text-accent-yellow transition-colors"
         >
           <circle cx="12" cy="12" r="5"></circle>
           <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -120,7 +120,7 @@ export default function ThemeToggleIsland({ className = '', iconSize = 24 }: The
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="w-5 h-5 text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-slate-100 transition-colors"
+          className="w-5 h-5 text-dark group-hover:text-black dark:text-white dark:group-hover:text-light transition-colors"
         >
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
         </svg>

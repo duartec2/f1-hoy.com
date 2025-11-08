@@ -25,7 +25,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || siteConfig.url);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <!-- Apply theme as early as possible to prevent flash -->
     <ThemeScript />
@@ -63,7 +63,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || siteConfig.url);
 
     <slot name="head" />
   </head>
-  <body class="min-h-screen bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-50 transition-colors duration-300">
+  <body class="min-h-screen bg-white dark:bg-dark text-dark dark:text-light transition-colors duration-300">
     <slot />
   </body>
 </html>

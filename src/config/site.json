@@ -52,5 +52,61 @@
     "readingTime": true,
     "search": true,
     "comments": true
+  },
+  "navigation": {
+    "main": [
+      {
+        "text": "Inicio",
+        "href": "/",
+        "icon": "House"
+      },
+      {
+        "text": "Noticias",
+        "href": "/news",
+        "icon": "Newspaper"
+      },
+      {
+        "text": "Resumen Semanal",
+        "href": "/weekly-summary",
+        "icon": "CalendarRange"
+      },
+      {
+        "text": "Resultados",
+        "href": "/stats",
+        "icon": "ChartSpline"
+      },
+      {
+        "text": "Calendario",
+        "href": "/calendar",
+        "icon": "Calendar1"
+      },
+      {
+        "text": "Power Ranking IA",
+        "href": "/power-ranking",
+        "icon": "Flag"
+      },
+      {
+        "text": "Pulse F1",
+        "href": "/pulse-f1",
+        "icon": "Activity"
+      },
+      {
+        "text": "Predicciones",
+        "href": "/predictions",
+        "icon": "TrendingUpDown"
+      },
+      {
+        "text": "Pit Wall",
+        "href": "/pit-wall",
+        "icon": "BrickWall"
+      }
+    ],
+    "secondary": [
+      {
+        "text": "RSS",
+        "href": "/rss.xml",
+        "icon": "Rss"
+      }
+    ]
   }
 } 

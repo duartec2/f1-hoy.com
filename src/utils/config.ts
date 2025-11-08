@@ -2,7 +2,7 @@
  * Configuration Tools
  * Convenient for accessing and using configuration items in the application
  */
-
+//import { type Icon as IconType } from '@lucide/astro';
 import siteConfig from '../config/site.json';
 
 // Configuration type definition
@@ -63,14 +63,16 @@ export interface SiteConfig {
     comments: boolean;
   };
   navigation?: {
-    header: NavItem[];
-    footer: NavItem[];
+    main?: NavItem[];
+    secondary?: NavItem[];
   };
 }
 
 export interface NavItem {
   text: string;
   href: string;
+  icon?: string;
+  target?: string;
 }
 
 /**
@@ -119,7 +121,7 @@ export function getFeaturesConfig() {
  * Get navigation configuration
  */
 export function getNavigationConfig() {
-  return (siteConfig as any).navigation || { header: [], footer: [] };
+  return (siteConfig as any).navigation || { main: [], secondary: [] };
 }
 
 /**

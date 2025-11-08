@@ -1,0 +1,37 @@
+---
+//import { icons } from '@utils/icons'
+
+const {
+    variant = 'desktop', // or 'mobile' or 'footer'
+    navItems = [],
+    itemClass = "",
+    class: className,
+} = Astro.props;
+
+// Get current path for active state detection
+const currentPath = Astro.url.pathname;
+
+// Helper function to determine if a link is active
+function isActiveLink(linkPath: string): boolean {
+    if (linkPath === '/') {
+        return currentPath === '/';
+    }
+    return currentPath.startsWith(linkPath);
+}
+// Tailwind hack for dynamic nav item classes
+// nav-item-desktop nav-item-mobile nav-item-footer
+---
+
+<nav class={`space-y-0.5 nav nav-${variant} ${className ?? ''}`}>
+    {navItems.map(item => (
+        <a href={item.href}
+           class:list={[
+               "nav-item gap-3",
+               `nav-item-${variant}`,
+               itemClass ?? '',
+               isActiveLink(item.href) && "active"
+           ]}
+        ><!--<icons[item.icon] class="w-5 h-5 text-black/30 dark:text-white/30"/>--> <span>{item.text}</span></a>
+    ))}
+</nav>
+

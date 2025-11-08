@@ -28,8 +28,8 @@ function formatDate(date: Date): string {
   {recentPosts.map(post => (
     <li>
       <a href={`/blog/${post.slug}`} class="block">
-        <h4 class="text-sm font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">{post.data.title}</h4>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">{formatDate(post.data.pubDate)}</p>
+        <h4 class="text-sm font-medium text-dark dark:text-white hover:text-accent-purple dark:hover:text-accent-purple transition-colors">{post.data.title}</h4>
+        <p class="text-xs font-light text-dark/60 dark:text-slate-400 mt-1">{formatDate(post.data.pubDate)}</p>
       </a>
     </li>
   ))}

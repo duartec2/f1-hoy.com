@@ -1,0 +1,23 @@
+---
+interface Props {
+    class?: string;
+    title?: string;
+    asImage?: boolean
+}
+
+const { 
+    class: className = "",
+    title = "",
+    asImage = true,
+} = Astro.props;
+
+---
+<div>
+    {asImage ? (
+            <img src="/img/logo-black_v2.png" alt={title} class={`dark:hidden w-auto h-8 object-scale-down ${className ?? ''}`} />
+            <img src="/img/logo-white_v2.png" alt={title} class={`hidden dark:block w-auto h-8 object-scale-down ${className ?? ''}`} />
+            <span class="sr-only">{title}</span>
+    ) : (
+        <span class={`text-xl font-bold ${className ?? ''}`}>{title}</span>
+    )}
+</div>

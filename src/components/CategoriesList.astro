@@ -1,0 +1,64 @@
+---
+import {getCollection} from 'astro:content';
+
+const {
+    title = 'Categories',
+    class: className
+} = Astro.props;
+
+// Get current path for active state detection
+const currentPath = Astro.url.pathname;
+
+// Get all blog posts
+const blogPosts = await getCollection('blog', ({data}) => {
+    return import.meta.env.PROD ? !data.draft : true;
+});
+
+// Extract and count categories
+const categories = blogPosts.reduce((acc, post) => {
+    if (post.data.categories) {
+        post.data.categories.forEach(category => {
+            acc[category] = (acc[category] || 0) + 1;
+        });
+    }
+    return acc;
+}, {} as Record<string, number>);
+
+// Convert to array and sort alphabetically
+const sortedCategories = Object.entries(categories)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([name, count]) => ({name, count}));
+
+
+// Helper function to determine if a category is active
+function isActiveCategory(categoryName: string): boolean {
+    const categoryPath = `/categories/${categoryName.toLowerCase().replace(/\s+/g, '-')}`;
+    return currentPath.startsWith(categoryPath);
+}
+
+---
+{sortedCategories.length > 0 && (
+<div>
+    <h3 class="text-xs uppercase tracking-wider text-black/30 dark:text-white/30 font-semibold mb-3">
+        {title}
+    </h3>
+    <div class={`space-y-1 ${className ?? ''}`}>
+        {sortedCategories.map(({name, count}) => (
+                <a href={`/categories/${name.toLowerCase().replace(/\s+/g, '-')}`}
+                   class:list={[
+                       "nav-item justify-between items-center !flex ",
+                       isActiveCategory(name) && "active"
+                   ]}
+                >
+                    <span>{name}</span>
+                    <span class:list={[
+                        "badge",
+                        "badge-primary",
+                        isActiveCategory(name) && "active",
+                    ]}>{count}</span>
+                </a>
+        ))}
+    </div>
+
+</div>
+    )}

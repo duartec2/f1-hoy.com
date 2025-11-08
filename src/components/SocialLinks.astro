@@ -1,0 +1,20 @@
+---
+import Icon from "@components/Icon.astro";
+import {getSocialConfig} from "@utils/config.ts";
+
+const socialConfig = getSocialConfig();
+---
+<div class="flex space-x-3 items-center">
+    <a href={socialConfig.facebook} class="p-2 rounded-full text-dark dark:text-white hover:bg-white dark:hover:bg-dark dark:hover:text-accent-purple"
+       aria-label="Facebook">
+        <Icon name="facebook" class="w-5 h-5"/>
+    </a>
+    <a href={socialConfig.twitter} class="p-2 rounded-full text-dark dark:text-white hover:bg-white dark:hover:bg-dark dark:hover:text-accent-purple"
+       aria-label="X">
+        <Icon name="twitter" class="w-5 h-5"/>
+    </a>
+    <a href="/api/rss.xml" class="p-2 rounded-full text-dark dark:text-white hover:bg-white dark:hover:bg-dark dark:hover:text-accent-purple"
+       aria-label="RSS">
+        <Icon name="rss" class="w-5 h-5"/>
+    </a>
+</div>

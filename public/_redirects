@@ -1,6 +1,5 @@
 # SPA fallback for dynamic routes
 /blog/* /index.html 200
-/projects/* /index.html 200
 /categories/* /index.html 200
 /tags/* /index.html 200
 

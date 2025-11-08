@@ -45,17 +45,17 @@ const tags = Object.entries(combinedTagCounts).map(([name, count]) => ({ name, c
 tags.sort((a, b) => b.count - a.count);
 
 // Limit to top 15 tags
-const topTags = tags.slice(0, 12);
+const topTags = tags.slice(0, 10);
 ---
 
 <div class="flex flex-wrap gap-2">
   {topTags.map(tag => (
     <a 
       href={`/tags/${tag.name.toLowerCase().replace(/\s+/g, '-')}`}
-      class="text-sm px-3 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-full transition-colors"
+      class="tag text-sm"
     >
       {tag.name}
-      <span class="ml-1 text-slate-500 dark:text-slate-400 text-xs">({tag.count})</span>
+      <span class="tag-count">({tag.count})</span>
     </a>
   ))}
 </div>
